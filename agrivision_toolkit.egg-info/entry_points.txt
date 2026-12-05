@@ -1,0 +1,2 @@
+[console_scripts]
+agrivision = agrivision.cli:main

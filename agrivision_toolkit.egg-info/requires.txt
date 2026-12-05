@@ -1,0 +1,4 @@
+
+[yolo]
+ultralytics
+opencv-python
