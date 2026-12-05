@@ -1,0 +1,4 @@
+Metode,Jumlah Tile,Jumlah Deteksi,Waktu (detik)
+M0 - Full Image,1,15,0.32857628500005376
+M1 - Fixed Tiling,4,64,0.8511545569999726
+M2 - Adaptive Tiling,1,27,0.15630798200072604
