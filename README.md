@@ -1,25 +1,91 @@
 # AgriVision Toolkit
-Early-stage research utility for comparing YOLO full-image and overlapping fixed-tile inference on agricultural images.
 
-## Quick start
-Python 3.10+; install from the repository root:
-```bash
-pip install -e '.[yolo]'
-agrivision image.jpg --weights best.pt --mode both
-```
-Use your own compatible detection weights and image. Generic pretrained weights do not necessarily recognize agricultural insects. Outputs: annotated JPEGs and JSON with per-class counts, boxes, confidence, tile count and measured inference pipeline latency. Counts are per image, not unique video individuals. NMS can miss duplicates or suppress nearby individuals. No accuracy claims are made without ground truth.
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![YOLO](https://img.shields.io/badge/YOLO-11-green)
+![Version](https://img.shields.io/badge/Version-0.1.0-orange)
+![Status](https://img.shields.io/badge/Status-Experimental-yellow)
 
-## Google Colab
-Upload the project ZIP, unzip it, change directory to the project, install with `!pip install -e '.[yolo]'`, upload an image and compatible weights, then run `!agrivision image.jpg --weights best.pt --mode both`.
+An open-source computer vision toolkit for
+agricultural small object detection using
+YOLO and image tiling.
+
+## Overview
+
+AgriVision Toolkit aims to provide accessible
+computer vision tools for students, researchers,
+and developers working in agricultural AI.
+
+## Features
+
+- YOLO11 object detection
+- Full image inference (M0)
+- Overlapping fixed tiling (M1)
+- Experimental adaptive tiling (M2)
+- Bounding box merging using NMS
+- Object counting by class
+- Interactive Gradio dashboard
+- CSV benchmark export
+- Detection and latency visualization
+
+## Interactive Demo
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ardhetysany/AgriVision-Toolkit/blob/main/AgriVision_Demo.ipynb)
+
+## Method Comparison
+
+![Comparison](docs/method_comparison.png)
+
+## Benchmark Results
+
+| Method | Tiles | Detections | Time (s) |
+|---|---:|---:|---:|
+| Full Image | 1 | 15 | 0.329 |
+| Fixed Tiling | 4 | 64 | 0.851 |
+| Adaptive Tiling | 1 | 27 | 0.156 |
+
+Results represent a preliminary single-image
+demonstration, not a validated accuracy benchmark.
+
+## Detection Statistics
+
+![Detection](docs/detection_chart.png)
+
+## Processing Time
+
+![Latency](docs/latency_chart.png)
+
+## Limitations
+
+- Uses pretrained YOLO11n weights.
+- Agricultural-specific detection requires
+  suitable training datasets and model weights.
+- Adaptive tiling is currently resolution-based.
+- Detection counts do not establish accuracy.
+- Ground-truth evaluation is planned.
 
 ## Roadmap
-Adaptive tiling, dataset validation, ground-truth evaluation (AP, MAE), video tracking, reproducible benchmarks. These are not implemented yet.
 
-## Tests
-`python -m unittest discover -s tests`
+- Advanced adaptive tiling
+- Dataset validation
+- Agricultural model integration
+- Ground-truth evaluation
+- Video tracking and unique object counting
+- Improved API and documentation
 
-## Licensing
-Original code is intended for MIT licensing once the owner confirms authorship and copyright notice. Ultralytics has separate AGPL-3.0/commercial licensing terms; review these before distributing an integrated application. No model weights or datasets are included.
+## Contributing
 
-## Bahasa Indonesia
-Toolkit tahap awal untuk membandingkan inferensi YOLO citra utuh dan fixed tiling. Hasil berupa gambar deteksi dan JSON. Gunakan bobot model yang sesuai dengan objek penelitian. Adaptive tiling dan evaluasi ground truth masih dalam rencana pengembangan.
+Contributions, bug reports, feature requests,
+and research collaborations are welcome.
+
+## Acknowledgments
+
+- Ultralytics YOLO
+- OpenCV
+- Gradio
+- Google Colab
+
+## Author
+
+Ardhety Fadhilah Sany
+
+GitHub: https://github.com/ardhetysany
